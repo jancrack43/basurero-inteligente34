@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Basurero Inteligente</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Inter", "Poppins", system-ui, sans-serif;
+      background: #ffffff;
+      color: #0a0a0a;
+      line-height: 1.8;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 70px;
+      background: #000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      letter-spacing: 1px;
+    }
+
+    header h1 { font-size: 20px; }
+
+    main {
+      padding-top: 90px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+      padding-bottom: 80px;
+    }
+
+    section {
+      margin: 60px 0;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.9s ease-in-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 2px solid #000;
+      display: inline-block;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: justify;
+      font-size: 17px;
+    }
+
+    ul, ol { margin-left: 25px; margin-bottom: 15px; }
+
+    ul li, ol li { margin-bottom: 10px; font-size: 16px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      margin-bottom: 25px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #ddd;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    thead {
+      background: #f2f2f2;
+    }
+
+    .total {
+      font-weight: bold;
+      background: #fafafa;
+    }
+
+    footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 25px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 17px; }
+      section { margin: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Basurero Inteligente</h1>
+  </header>
+
+  <main>
+    <section id="introduccion">
+      <h2>Introducción</h2>
+      <p>
+        El <b>Basurero Inteligente</b> es un proyecto académico desarrollado en la media técnica, cuyo propósito principal es mejorar la higiene en los espacios públicos y privados mediante el uso de tecnología accesible y sostenible. 
+        Surge de la necesidad de evitar el contacto directo con los residuos y de promover el uso de dispositivos automatizados que aporten a la limpieza y el bienestar colectivo.
+      </p>
+      <p>
+        El sistema funciona con un sensor ultrasónico que detecta la presencia de una mano u objeto cercano y envía una señal a un servo motor que abre la tapa automáticamente. 
+        Después de unos segundos, la tapa se cierra sola. Este proceso permite una experiencia más higiénica y cómoda, evitando el contacto manual con la basura.
+      </p>
+      <p>
+        Además de ser una propuesta práctica, el proyecto busca generar conciencia ambiental sobre la importancia del manejo adecuado de los residuos, mostrando que la innovación tecnológica también puede tener un enfoque ecológico.
+      </p>
+    </section>
+
+    <section id="biografia">
+      <h2>Biografía de los Creadores</h2>
+      <p>
+        Los creadores del <b>Basurero Inteligente</b> son <b>Jean Marco Garrido</b> y <b>Juan Andrés Flórez</b>, ambos de <b>18 años</b>, estudiantes de media técnica interesados en la robótica, la programación y la sostenibilidad. 
+        Su pasión por la tecnología aplicada los llevó a desarrollar este proyecto como una forma de unir el conocimiento académico con una necesidad real de la comunidad.
+      </p>
+      <p>
+        Desde el inicio, su objetivo fue crear un dispositivo simple, económico y funcional que pudiera ser implementado en hogares, escuelas y empresas. 
+        Jean Marco lideró la parte del diseño físico y ensamblaje de componentes, mientras que Juan Andrés se encargó de la programación, pruebas y optimización del sistema. 
+        Juntos demostraron que la creatividad, la disciplina y el trabajo en equipo pueden convertir una idea pequeña en un proyecto viable.
+      </p>
+      <p>
+        Ambos comparten la convicción de que los jóvenes tienen la capacidad de crear soluciones significativas para los problemas cotidianos. 
+        Este proyecto no solo representa un paso hacia una mejor higiene, sino también un ejemplo del poder de la educación técnica para transformar ideas en innovación real.
+      </p>
+    </section>
+
+    <section id="funcionamiento">
+      <h2>Funcionamiento y Componentes</h2>
+      <p>
+        El funcionamiento del <b>Basurero Inteligente</b> se basa en una secuencia sencilla y efectiva:
+      </p>
+      <ol>
+        <li>El sensor ultrasónico emite ondas que rebotan al encontrar un objeto cercano.</li>
+        <li>El microcontrolador Arduino UNO interpreta la señal de retorno y calcula la distancia.</li>
+        <li>Si el objeto está a menos de 20 o 30 cm, el sistema activa el servo motor para abrir la tapa.</li>
+        <li>Después de unos segundos, el sistema envía una nueva señal para cerrar la tapa automáticamente.</li>
+      </ol>
+      <p>
+        Este proceso automático no requiere contacto físico, lo que evita la propagación de bacterias y mejora la higiene general. 
+        El circuito está compuesto por componentes de bajo costo, fáciles de conseguir y programar, lo que lo convierte en una excelente herramienta educativa.
+      </p>
+      <ul>
+        <li><b>Arduino UNO:</b> microcontrolador principal que coordina todo el sistema.</li>
+        <li><b>Sensor ultrasónico HC-SR04:</b> mide distancias mediante pulsos de sonido.</li>
+        <li><b>Servo motor:</b> mecanismo que abre y cierra la tapa del basurero.</li>
+        <li><b>Fuente de alimentación:</b> batería o fuente externa que suministra energía.</li>
+        <li><b>Estructura del basurero:</b> soporte físico que contiene los componentes electrónicos.</li>
+      </ul>
+    </section>
+
+    <section id="ventajas">
+      <h2>Ventajas e Impacto Ambiental</h2>
+      <p>
+        El <b>Basurero Inteligente</b> ofrece múltiples beneficios tanto desde el punto de vista sanitario como ambiental. 
+        Su diseño innovador busca crear conciencia sobre la importancia de mantener espacios limpios y fomentar el uso de dispositivos que reduzcan el contacto directo con los desechos.
+      </p>
+      <ul>
+        <li>Evita el contacto manual con la tapa, mejorando la higiene personal y colectiva.</li>
+        <li>Es ideal para personas con movilidad reducida o para entornos donde se requiere evitar la contaminación cruzada.</li>
+        <li>Fomenta el uso responsable de la tecnología en favor del medio ambiente.</li>
+        <li>Puede aplicarse en hogares, colegios, hospitales, oficinas y empresas.</li>
+        <li>Su bajo costo lo hace accesible y fácil de replicar en otros entornos educativos.</li>
+      </ul>
+    </section>
+
+    <section id="precios">
+      <h2>Precios y Costos del Proyecto</h2>
+      <p>
+        En la siguiente tabla se detalla el costo estimado de los componentes utilizados en la construcción del prototipo, con valores aproximados en pesos colombianos (COP):
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Ítem</th>
+            <th>Descripción</th>
+            <th>Precio (COP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Caneca o contenedor principal</td><td>$10.000</td></tr>
+          <tr><td>2</td><td>Mecanismo de abertura</td><td>$3.000</td></tr>
+          <tr><td>3</td><td>Jumpers y cableado</td><td>$4.000</td></tr>
+          <tr><td>4</td><td>Arduino UNO</td><td>$60.000</td></tr>
+          <tr><td>5</td><td>Servo motor</td><td>$28.000</td></tr>
+          <tr><td>6</td><td>Sensor ultrasónico HC-SR04</td><td>$40.000</td></tr>
+          <tr><td>7</td><td>Batería o pila</td><td>$4.000</td></tr>
+          <tr class="total"><td></td><td><b>Total estimado</b></td><td><b>$185.000</b></td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        Este valor representa el costo aproximado del prototipo, considerando materiales básicos y componentes electrónicos de buena calidad. 
+        Dependiendo del proveedor o si se fabrican varias unidades, el costo puede variar. 
+        Aun así, su bajo precio demuestra que la innovación tecnológica puede ser alcanzable sin necesidad de grandes inversiones.
+      </p>
+    </section>
+
+    <section id="mantenimiento">
+      <h2>Mantenimiento y Recomendaciones</h2>
+      <p>
+        Para garantizar el correcto funcionamiento y la durabilidad del basurero, se recomienda realizar un mantenimiento preventivo sencillo:
+      </p>
+      <ul>
+        <li>Revisar periódicamente el servo motor y las conexiones eléctricas.</li>
+        <li>Evitar exponer los componentes a la humedad o a temperaturas extremas.</li>
+        <li>Limpiar la superficie del sensor para mantener la precisión de detección.</li>
+        <li>Reemplazar la batería cuando disminuya el rendimiento o se descargue por completo.</li>
+        <li>Verificar los cables y conexiones después de transportarlo o manipularlo.</li>
+      </ul>
+      <p>
+        Estas recomendaciones permiten prolongar la vida útil del sistema y mantener su eficiencia con un mantenimiento mínimo.
+      </p>
+    </section>
+
+    <section id="conclusiones">
+      <h2>Conclusiones</h2>
+      <p>
+        El <b>Basurero Inteligente</b> representa un paso hacia el futuro de la higiene y la sostenibilidad. 
+        Demuestra que, con creatividad y conocimientos técnicos básicos, los jóvenes pueden aportar soluciones reales a problemas cotidianos. 
+        Este proyecto combina tecnología, funcionalidad y conciencia ambiental, convirtiéndose en una herramienta útil y educativa.
+      </p>
+      <p>
+        Su bajo costo, facilidad de uso y mantenimiento lo hacen ideal para implementaciones en espacios educativos y públicos. 
+        Además, inspira a otros estudiantes a desarrollar ideas similares, reforzando la importancia de la innovación tecnológica con propósito.
+      </p>
+      <p>
+        En resumen, este proyecto refleja que <b>la simplicidad también puede ser sinónimo de innovación</b> y que la tecnología, cuando se usa con responsabilidad, 
+        puede mejorar la calidad de vida y contribuir al cuidado del medio ambiente.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Basurero Inteligente | Creado por Jean Marco Garrido y Juan Andrés Flórez | Proyecto de Media Técnica</p>
+  </footer>
+
+  <script>
+    // Animación de aparición
+    const sections = document.querySelectorAll('section');
+    const reveal = () => {
+      const trigger = window.innerHeight * 0.85;
+      sections.forEach(s => {
+        const top = s.getBoundingClientRect().top;
+        if (top < trigger) s.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', reveal);
+    reveal();
+  </script>
+
+</body>
+</html>
